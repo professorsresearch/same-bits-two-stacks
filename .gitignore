@@ -1,0 +1,18 @@
+# Model files and dataset are never committed (licenses + size).
+*.gguf
+*.safetensors
+data/
+models/
+weights/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local build output
+llama.cpp/
+build/
+
+# Editor / OS noise
+.DS_Store
+*.tmp
