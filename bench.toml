@@ -1,0 +1,71 @@
+# bench.toml — the single source of benchmark parameters for same-bits-two-stacks.
+# Every result record carries the SHA-256 of this file's exact bytes.
+# Change a value here and you have changed the benchmark; official runs refuse
+# a dirty git tree so every number traces to a committed version of this file.
+
+[model]
+hf_repo        = "Qwen/Qwen3-4B-Base"
+hf_revision    = "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+license        = "Apache-2.0"
+# Files produced once, on CPU, by scripts/make_gguf.sh from the pinned revision.
+files          = ["qwen3-4b-base-f16.gguf", "qwen3-4b-base-q4_k_m.gguf", "qwen3-4b-base-q4_0.gguf"]
+headline       = "qwen3-4b-base-q4_k_m.gguf"
+
+[llama_cpp]
+commit         = "5bc3f57a4c96b5dc1e3537404643a969db190c2e"  # tag b13065
+build_type     = "Release"
+cuda_arch      = "86"     # RTX 3080
+hip_target     = "gfx942" # MI300X / MI325X class; verified against rocminfo at run time
+
+[dataset]
+name           = "WikiText-2 raw v1, test split (wiki.test.raw)"
+sha256         = "7952b062817620ac99b47296dc945942b55068d0e85baf1f95f300c7ad1480ef"
+bytes          = 1289123
+license        = "CC BY-SA 3.0"
+# Provenance: assembled 2026-12-08 from the Hugging Face Salesforce/wikitext
+# parquet mirror (parquet SHA-256 5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91):
+# every non-empty row already ends in "\n"; empty rows are blank lines and each
+# contributes exactly one "\n". The canonical S3 zip was unreachable from the
+# build machine (endpoint errors), so this assembled file — hash-pinned here —
+# is the dataset of record. Identical bytes are used on both stacks and the
+# hash is verified before every perplexity run. The dataset is never committed.
+
+[run]
+n_gpu_layers   = 99          # all layers on GPU; preflight aborts otherwise
+split_mode     = "none"      # exactly one GPU
+flash_attn     = "off"       # core runs; "on" rows are Tier 2, never mixed
+cache_type_k   = "f16"
+cache_type_v   = "f16"
+batch          = 2048
+ubatch         = 512
+threads        = 8
+seed           = 123456789   # demo text only; measured paths do no sampling
+
+[throughput]
+# llama-bench tests. pp = prefill of a 512-token prompt; tg = decode of 128
+# tokens. Depths: 0 (empty context) and 2048 (after 2048 tokens of context).
+tests          = [
+  { kind = "pp", prompt = 512, gen = 0,   depth = 0 },
+  { kind = "tg", prompt = 0,   gen = 128, depth = 0 },
+  { kind = "tg", prompt = 0,   gen = 128, depth = 2048 },
+]
+repetitions    = 10          # per process
+processes      = 3           # separate processes per model file -> 30 samples
+cooldown_s     = 60          # minimum between processes
+cooldown_temp_delta_c = 3    # or until GPU is within this of session-start temp
+cooldown_max_s = 300
+statistic      = "median"    # plus IQR, min-max, n; mean/std kept in JSON
+spread_flag_cv = 0.05        # cells with coefficient of variation above this are flagged
+
+[perplexity]
+context        = 512         # window; stride = context; second half of each chunk scored
+stride         = 512
+chunks         = -1          # -1 = every chunk of the test set (official runs)
+quick_chunks   = 40          # pre-registered Tier B subset; also part of official runs
+
+[tolerances]
+# Set in advance, before any ROCm run. Values marked PROPOSED come from the
+# 2026-12-02 scope; owner confirmation was still outstanding when the
+# methodology was sealed on 2026-12-08. A different owner value set before the
+# first ROCm run enters as a dated methodology amendment, never a silent edit.
+cross_stack_ppl_rel = 0.001  # PROPOSED: identical files should match within 0.1% relative
