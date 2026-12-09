@@ -1,0 +1,20 @@
+# CUDA image. Differs from Dockerfile.rocm ONLY in the base image and the
+# backend argument to the shared build script. Base pinned by digest.
+FROM nvidia/cuda:12.8.1-devel-ubuntu24.04@sha256:520292dbb4f755fd360766059e62956e9379485d9e073bbd2f6e3c20c270ed66
+
+ARG CUDA_ARCH=86
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      git cmake build-essential python3 python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY docker/build_llamacpp.sh /usr/local/bin/build_llamacpp.sh
+RUN chmod +x /usr/local/bin/build_llamacpp.sh && CUDA_ARCH=$CUDA_ARCH build_llamacpp.sh cuda
+
+ENV PATH=/opt/llama.cpp/build/bin:$PATH
+WORKDIR /work
+# Models, data and results are mounted as volumes at run time:
+#   docker run --gpus device=0 -v $PWD/models:/work/models -v $PWD/data:/work/data \
+#              -v $PWD/results:/work/results <image> \
+#              python3 harness/run_all.py --stack cuda --gpu rtx3080
