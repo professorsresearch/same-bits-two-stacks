@@ -1,0 +1,26 @@
+# ROCm image. Differs from Dockerfile.cuda ONLY in the base image and the
+# backend argument to the shared build script. Base pinned by digest.
+# Digest read from Docker Hub on 2026-12-08; the droplet session must confirm
+# the host driver is compatible with this image's ROCm before running
+# (see scripts/droplet_runbook.md). If it is not, swap the digest for a
+# compatible rocm/pytorch digest and record the change as a dated amendment.
+FROM rocm/pytorch:rocm10.2.0_ubuntu24.04_py3.12_pytorch_release_2.15.0@sha256:fe66c7b7b2d746d028471685eab44b399c8a31b89a66bf5ca6c6473cd5432fb1
+
+ARG GPU_TARGETS=gfx942
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      git cmake build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY docker/build_llamacpp.sh /usr/local/bin/build_llamacpp.sh
+RUN chmod +x /usr/local/bin/build_llamacpp.sh && GPU_TARGETS=$GPU_TARGETS build_llamacpp.sh hip
+
+ENV PATH=/opt/llama.cpp/build/bin:$PATH
+WORKDIR /work
+# Run flags for ROCm (one GPU only):
+#   docker run --device=/dev/kfd --device=/dev/dri --group-add video \
+#              --ipc=host --security-opt seccomp=unconfined \
+#              -v $PWD/models:/work/models -v $PWD/data:/work/data \
+#              -v $PWD/results:/work/results <image> \
+#              python3 harness/run_all.py --stack rocm --gpu mi300x
