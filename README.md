@@ -6,7 +6,7 @@ An MIT-licensed benchmark repository that runs one 4-bit quantized open LLM
 through one unchanged harness on an AMD Instinct GPU under ROCm and on an
 NVIDIA RTX 3080 under CUDA, and publishes the raw logs behind every number.
 
-> **Status: build in progress — no results yet.**
+> **Status: build in progress. No results yet.**
 > The harness, methodology and CUDA baseline package are built. Every results
 > section below is marked **PENDING** and will be filled only from frozen,
 > committed raw run records. No number in this repository is estimated,
@@ -14,14 +14,14 @@ NVIDIA RTX 3080 under CUDA, and publishes the raw logs behind every number.
 
 ## The framing (read this before any table)
 
-The two GPUs are different classes of hardware — a consumer card and a
-datacenter accelerator — so absolute throughput gaps mostly reflect the
+The two GPUs are different classes of hardware, a consumer card and a
+datacenter accelerator, so absolute throughput gaps mostly reflect the
 hardware, **not** ROCm versus CUDA, and are never presented as a vendor
 ranking. The like-for-like results are:
 
-1. **Quality parity on identical bits** — whether the same 4-bit file scores
+1. **Quality parity on identical bits**: whether the same 4-bit file scores
    the same perplexity on both stacks.
-2. **Each stack's own 4-bit trade-off** — what 4-bit costs and gains against
+2. **Each stack's own 4-bit trade-off**: what 4-bit costs and gains against
    the FP16 reference, measured on that stack's own GPU.
 3. **Absolute throughput**, always labelled with the GPU that produced it.
 
@@ -46,7 +46,7 @@ MI300X"). Known cross-stack differences are listed in
 - **Harness:** a small Python harness (standard library where possible) reads
   one config file, `bench.toml`, whose SHA-256 is stamped on every result.
   It captures the environment (GPU, driver, toolkit, container digest,
-  clocks, temperatures — allowlisted and redacted) before and after each run.
+  clocks, temperatures, allowlisted and redacted) before and after each run.
 - **Throughput** comes from `llama-bench`: prefill of a 512-token prompt and
   decode of 128 tokens at context depths 0 and 2048, single sequence, all
   layers on GPU, flash attention off, 10 repetitions in each of 3 separate
@@ -68,7 +68,7 @@ including the one schedule miss it prints on its face.
 
 ## Results
 
-**PENDING — no runs have been frozen yet.**
+**PENDING: no runs have been frozen yet.**
 
 | Stack · GPU | File | Perplexity (WikiText-2 test, ctx 512) | Prefill pp512 (tok/s) | Decode tg128 @d0 (tok/s) | Decode tg128 @d2048 (tok/s) |
 |---|---|---|---|---|---|
@@ -80,16 +80,16 @@ committed raw records in `results/`, each row carrying its run ID.
 
 ## Reproduce
 
-- **Tier A — rebuild the tables (any machine, no GPU):** `make report`
+- **Tier A: rebuild the tables (any machine, no GPU)** `make report`
   regenerates `RESULTS.md` and `results.csv` from the committed raw records;
   CI runs the same check and fails on any diff. Proves every published number
   traces to a committed log.
-- **Tier B — quick rerun (one supported NVIDIA or AMD GPU + Docker):**
+- **Tier B: quick rerun (one supported NVIDIA or AMD GPU + Docker)**
   `scripts/quick.sh` runs a pre-registered subset (first 40 perplexity
-  chunks — a subset that is also part of the official runs — plus a shortened
+  chunks, a subset that is also part of the official runs, plus a shortened
   throughput pass). Its perplexity should match ours within the pre-set
   tolerance on any GPU; its throughput will reflect your hardware.
-- **Tier C — full rerun:** the complete protocol in METHODOLOGY.md, on a
+- **Tier C: full rerun.** The complete protocol in METHODOLOGY.md, on a
   3080-class GPU for CUDA and an Instinct GPU for ROCm.
 
 Setup: `scripts/fetch_model.sh` (pinned-revision weights),
@@ -116,7 +116,7 @@ third_party/          license texts for the model and dataset
 
 ## Licenses
 
-Code: MIT (see [LICENSE](LICENSE)) — code only. The model is Apache-2.0, the
+Code: MIT (see [LICENSE](LICENSE)), code only. The model is Apache-2.0, the
 dataset is CC BY-SA 3.0, llama.cpp is MIT; see [THIRD_PARTY.md](THIRD_PARTY.md).
 The dataset and model files are **not** committed to this repository.
 

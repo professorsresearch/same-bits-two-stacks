@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tier B quick rerun: the pre-registered subset — first 40 perplexity chunks
+# Tier B quick rerun: the pre-registered subset, first 40 perplexity chunks
 # (a subset of the official runs) + one throughput process per file.
 # Usage: scripts/quick.sh <cuda|rocm> <gpu-label>     e.g. scripts/quick.sh cuda rtx3080
 set -euo pipefail

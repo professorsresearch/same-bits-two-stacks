@@ -15,7 +15,7 @@ SRC="models/qwen3-4b-base"
 OUT="models/gguf"
 mkdir -p "$OUT"
 
-[ -d "$SRC" ] || { echo "weights missing — run scripts/fetch_model.sh first" >&2; exit 1; }
+[ -d "$SRC" ] || { echo "weights missing: run scripts/fetch_model.sh first" >&2; exit 1; }
 [ -x "$LLAMA_DIR/build/bin/llama-quantize" ] || { echo "llama-quantize not built in $LLAMA_DIR/build/bin" >&2; exit 1; }
 
 # 1) Convert once: BF16 -> F16 GGUF (the BF16->F16 cast is disclosed in METHODOLOGY.md §2).

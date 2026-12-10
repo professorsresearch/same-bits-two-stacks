@@ -1,4 +1,4 @@
-"""Harness unit tests — synthetic fixtures only.
+"""Harness unit tests: synthetic fixtures only.
 
 Parser tests against captured REAL logs join this file as runs land
 (METHODOLOGY.md §8); nothing here fabricates a benchmark result.

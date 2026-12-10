@@ -1,10 +1,10 @@
-"""env_capture.py — environment snapshot for a run, allowlisted + redacted.
+"""env_capture.py: environment snapshot for a run, allowlisted + redacted.
 
 Measurement protocol (METHODOLOGY.md): the same GGUF files are measured on
 both stacks (CUDA baseline locally, ROCm on the rented MI300X later); the
-timing methodology is identical on both — llama-bench's own timing over
+timing methodology is identical on both: llama-bench's own timing over
 10 repetitions x 3 processes for throughput, full-test-set llama-perplexity
-for quality — so the environment record is what lets a reader judge what a
+for quality, so the environment record is what lets a reader judge what a
 number was measured ON. Only allowlisted variables are captured; anything
 matching TOKEN/KEY/SECRET, hostnames, IPs and home paths are never written.
 """

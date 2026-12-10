@@ -1,4 +1,4 @@
-# bench.toml — the single source of benchmark parameters for same-bits-two-stacks.
+# bench.toml: the single source of benchmark parameters for same-bits-two-stacks.
 # Every result record carries the SHA-256 of this file's exact bytes.
 # Change a value here and you have changed the benchmark; official runs refuse
 # a dirty git tree so every number traces to a committed version of this file.
@@ -26,7 +26,7 @@ license        = "CC BY-SA 3.0"
 # parquet mirror (parquet SHA-256 5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91):
 # every non-empty row already ends in "\n"; empty rows are blank lines and each
 # contributes exactly one "\n". The canonical S3 zip was unreachable from the
-# build machine (endpoint errors), so this assembled file — hash-pinned here —
+# build machine (endpoint errors), so this assembled file, hash-pinned here,
 # is the dataset of record. Identical bytes are used on both stacks and the
 # hash is verified before every perplexity run. The dataset is never committed.
 

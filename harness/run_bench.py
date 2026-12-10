@@ -1,6 +1,6 @@
-"""run_bench.py — throughput via llama-bench, same protocol on both stacks.
+"""run_bench.py: throughput via llama-bench, same protocol on both stacks.
 
-MEASUREMENT PROTOCOL (from METHODOLOGY.md §§4-5 — identical on CUDA and ROCm):
+MEASUREMENT PROTOCOL (from METHODOLOGY.md §§4-5, identical on CUDA and ROCm):
   * Same GGUF files everywhere (SHA-256 verified in preflight). llama-bench
     uses synthetic tokens, so speed does not depend on prompt text: there are
     no prompts to cherry-pick and no per-stack prompt differences to hide.

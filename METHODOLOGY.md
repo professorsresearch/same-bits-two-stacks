@@ -1,13 +1,13 @@
-# METHODOLOGY — Same Bits, Two Stacks
+# METHODOLOGY: Same Bits, Two Stacks
 
 **Sealed in writing: 2026-12-08, before any ROCm measurement existed.**
 
 > **Dated seal note (printed, not hidden).** The build plan proposed tagging
 > this methodology in git on **Dec 7, 2026**, before any ROCm data existed.
-> That date was **missed** — no tag was made on Dec 7. The method below is
+> That date was **missed**: no tag was made on Dec 7. The method below is
 > instead sealed on **Dec 12, 2026** as part of the evidence freeze, still
-> **before any ROCm run exists**, and this document was written and committed
-> on Dec 8. A late-but-pre-data seal, honestly labelled, is the record; no
+> **before any ROCm run exists**, and this document was written on Dec 8, 2026 and first published
+> in this repository on Dec 9, 2026. A late-but-pre-data seal, honestly labelled, is the record; no
 > backdated claim is made. Any change to this document after the seal is a
 > dated amendment with its own hash, and the submission summary says so.
 
@@ -58,10 +58,10 @@ drawn from them, ever.**
 - llama.cpp at pinned commit `5bc3f57a4c96b5dc1e3537404643a969db190c2e`
   (tag b13065), built Release, twice from the same source: CUDA backend
   (sm_86) and HIP backend (target gfx942 unless the run machine's `rocminfo`
-  says otherwise — the pre-run check aborts on a target mismatch).
+  says otherwise: the pre-run check aborts on a target mismatch).
 - Two Dockerfiles share one build script and differ only in base image and
   backend flag. Base images are pinned by digest, never by tag alone.
-- The tokenizer is the one stored inside each GGUF file — the same on both
+- The tokenizer is the one stored inside each GGUF file, the same on both
   stacks by construction.
 
 ## 4. Settings fixed on both stacks
@@ -99,7 +99,7 @@ Method: llama-bench's synthetic tokens (speed does not depend on the text, so
 there are no prompts to cherry-pick); model loading and tokenization are
 excluded by the tool; the tool's built-in warmup stays on, plus one discarded
 warmup run at each session start. **Repetitions: 10 per process, 3 separate
-processes per model file — 30 samples per cell.** Between processes: at least
+processes per model file, 30 samples per cell.** Between processes: at least
 60 s, or until the GPU is within 3 °C of its session-start temperature,
 5-minute maximum. Model-file order rotates between rounds so no file always
 runs on a hot GPU. Reported: **median** of all 30 samples, IQR, min–max, n;
@@ -110,20 +110,20 @@ variation exceeds **5%** is flagged in the table, never quietly kept.
 
 - Data: WikiText-2 raw v1 **test** split, `wiki.test.raw`, SHA-256
   `7952b062817620ac99b47296dc945942b55068d0e85baf1f95f300c7ad1480ef`
-  (provenance in `bench.toml`; the dataset is never committed — CC BY-SA).
+  (provenance in `bench.toml`; the dataset is never committed, CC BY-SA).
   The hash is verified before every run.
 - Tokenization by llama.cpp using the GGUF-embedded tokenizer. The harness
   records token count and chunk count; rows whose counts differ across
   stacks are refused comparison.
 - Method: 512-token context window, non-overlapping 512-token chunks
-  (stride 512), only the second half of each chunk scored — llama.cpp's own
+  (stride 512), only the second half of each chunk scored, llama.cpp's own
   convention. Official numbers use **every chunk** of the test set.
 - Reported: perplexity ± the tool's estimate, token count, chunk count;
   ΔPPL within each stack (Q4 − F16, same GPU); ΔPPL across stacks (same file).
 - **Expectation set in advance:** identical files should score the same
   perplexity on both stacks apart from floating-point rounding. Tolerance:
   **0.1% relative** (proposed in the 2026-12-02 scope; owner confirmation
-  outstanding at seal time — see the note in `bench.toml`). Anything beyond
+  outstanding at seal time; see the note in `bench.toml`). Anything beyond
   tolerance is investigated and **published as a finding**, not hidden.
 - These numbers are **not comparable** with perplexity published from other
   tools (different chunking, stride and start-of-text handling).
@@ -156,7 +156,7 @@ The report step (`make report`):
 ## 9. Kill rule and gates
 
 - **Kill rule:** if there is no valid core ROCm run by **Dec 12, 2026 end of
-  day EST**, the house ships a **CUDA-only methodology package** and says so
+  day EST**, we ship a **CUDA-only methodology package** and says so
   on its face. ROCm numbers are never estimated, scaled from CUDA, or
   borrowed.
 - Partial ROCm results (e.g. Q4_K_M only) ship **marked partial**, with no
@@ -175,7 +175,7 @@ KL-divergence Q4 vs F16 · PyTorch cross-check · parallel-sequence throughput
 ## 11. What would make us change this document
 
 A change after the seal bumps the methodology version, is committed as a
-dated amendment stating what changed and why, and — if it affects measured
-settings — both stacks are re-run, or the deviation is listed in the
+dated amendment stating what changed and why, and, if it affects measured
+settings, both stacks are re-run, or the deviation is listed in the
 submission summary. Silent edits are the one failure this document exists to
 prevent.

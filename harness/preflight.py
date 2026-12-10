@@ -1,4 +1,4 @@
-"""preflight.py — refuse to measure on an unverified setup.
+"""preflight.py: refuse to measure on an unverified setup.
 
 Checks (METHODOLOGY.md): every GGUF's SHA-256 matches checksums/gguf.sha256;
 the dataset hash matches bench.toml; no behaviour-changing env override is

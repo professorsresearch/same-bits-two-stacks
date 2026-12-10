@@ -1,4 +1,4 @@
-"""run_all.py — orchestrate one run: preflight -> warmup -> bench -> ppl.
+"""run_all.py: orchestrate one run: preflight -> warmup -> bench -> ppl.
 
 Writes results/<stack>-<gpu>/<run_id>/ with env.json, results.jsonl, raw/,
 and COMPLETE last (its absence marks the run incomplete; the report step

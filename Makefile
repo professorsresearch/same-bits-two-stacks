@@ -1,4 +1,4 @@
-# same-bits-two-stacks — entry points. See METHODOLOGY.md for the protocol.
+# same-bits-two-stacks: entry points. See METHODOLOGY.md for the protocol.
 .PHONY: test report quick full
 
 # CPU-only unit tests (synthetic fixtures).

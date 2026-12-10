@@ -1,4 +1,4 @@
-"""config.py — load bench.toml, expose pins, compute the config hash.
+"""config.py: load bench.toml, expose pins, compute the config hash.
 
 The SHA-256 of bench.toml's exact bytes is stamped on every result record;
 rows with differing config hashes are never pooled by the report step.

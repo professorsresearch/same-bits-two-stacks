@@ -1,6 +1,6 @@
-"""run_ppl.py — perplexity via llama-perplexity, same protocol on both stacks.
+"""run_ppl.py: perplexity via llama-perplexity, same protocol on both stacks.
 
-MEASUREMENT PROTOCOL (METHODOLOGY.md §6 — identical on CUDA and ROCm):
+MEASUREMENT PROTOCOL (METHODOLOGY.md §6, identical on CUDA and ROCm):
   * Same GGUF file, same dataset bytes (SHA-256 pinned in bench.toml and
     verified in preflight), same tokenizer (embedded in the GGUF).
   * llama.cpp's own convention: 512-token context window, non-overlapping
@@ -8,7 +8,7 @@ MEASUREMENT PROTOCOL (METHODOLOGY.md §6 — identical on CUDA and ROCm):
     pre-existing approach, ppl_stride left at its default of 0).
   * Official runs score EVERY chunk of the WikiText-2 test set; the quick
     subset is the first 40 chunks, pre-registered, and is a subset of the
-    official runs — never a different sample.
+    official runs, never a different sample.
   * Reported: the tool's "Final estimate: PPL = x +/- y", plus token count
     and chunk count parsed from the run log. Rows whose token/chunk counts
     differ across stacks are refused comparison by the report step.

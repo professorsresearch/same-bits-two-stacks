@@ -1,4 +1,4 @@
-# THIRD_PARTY — licenses and notices
+# THIRD_PARTY: licenses and notices
 
 The MIT license in [LICENSE](LICENSE) covers **this repository's code only**.
 Everything below keeps its own license.

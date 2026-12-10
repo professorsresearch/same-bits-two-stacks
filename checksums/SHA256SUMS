@@ -7,5 +7,5 @@ f4707585548b2fc75a6b1d732e8465c62040a8699903c32850781beeb9b27826  models/qwen3-4
 c7b1aa8fb672de2e00423c99876926022e50b18d4f0d140670788510a27f9965  models/qwen3-4b-base/model-00003-of-00003.safetensors
 # Dataset of record (provenance in bench.toml [dataset]); verified before every run.
 7952b062817620ac99b47296dc945942b55068d0e85baf1f95f300c7ad1480ef  data/wiki.test.raw
-# GGUF hashes are written by scripts/make_gguf.sh to checksums/gguf.sha256 —
+# GGUF hashes are written by scripts/make_gguf.sh to checksums/gguf.sha256,
 # the file preflight verifies on every run machine.

@@ -5,10 +5,10 @@
 # from the Hugging Face Salesforce/wikitext parquet mirror of wikitext-2-raw-v1,
 # test split: every non-empty row already ends in "\n"; each empty row is a
 # blank line and contributes exactly one "\n". The canonical S3 zip was
-# unreachable from the build machine, so the assembled file — hash-pinned —
+# unreachable from the build machine, so the assembled file, hash-pinned,
 # is what both stacks use. The dataset is CC BY-SA and is NEVER committed.
 #
-# Requires: python3 with pyarrow (pip install pyarrow) — used once, here only.
+# Requires: python3 with pyarrow (pip install pyarrow), used once, here only.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
