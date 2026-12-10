@@ -14,4 +14,4 @@ jobs:
         run: |
           make report
           git diff --exit-code -- RESULTS.md results.csv || {
-            echo "RESULTS.md / results.csv are stale — run 'make report' and commit the output"; exit 1; }
+            echo "RESULTS.md / results.csv are stale: run 'make report' and commit the output"; exit 1; }
